@@ -1,0 +1,212 @@
+html, body {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+header{
+    background: linear-gradient(rgba(0,0,0,.5), rgba(0,0,0, 0.5)), url(/header_image.png);
+    background-size: 100%;
+    height: 130px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    position: relative;
+    justify-content: space-between;
+    padding-right: 5vw;
+    padding-left: 5vw;
+    text-shadow: 0px 0px 3px black;
+}
+
+h1{
+    margin: 0;
+    color: white;
+}
+
+form{
+    position: absolute;
+    bottom: -14px;
+    background-color: white;
+    border: 1px solid #D1D5DB;
+    border-radius: 0.3em;
+}
+
+form > input[type="text"],
+form > button{
+    border: none;
+}
+
+form > button{
+    padding: 5px 10px;
+    border-left: 1px solid #D1D5DB;
+}
+
+form > i{
+    padding: 5px 5px;
+}
+
+form > input[type="text"]{
+    min-width: 50vw;
+    max-width: 100px;
+}
+
+.starting-search > i{
+    font-size: 60px;
+}
+
+.starting-search{
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #DFDDDD;
+    height: calc(100vh - 130px);
+}
+
+.starting-search > h2{
+    max-width: 60vw;
+}
+
+main{
+    padding-top: 30px;
+}
+
+img.poster{
+    width: 100px;
+    height: 150px;
+}
+
+
+div.movie-data{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    margin-left: 10px;
+    margin-right: 10px;
+}
+
+div.movie-card{
+    display: flex;
+}
+
+div.first-line > h2{
+    font-family: "Inter", sans-serif;
+    font-weight: 500;
+    font-style: Medium;
+    font-size: 18px;
+    line-height: 20px;
+    letter-spacing: 0%;
+    
+
+}
+
+div.first-line,
+div.second-line {
+    display: flex;
+    justify-content: flex-start;
+    flex-direction: row;
+}
+
+.yellow-star{
+    color: #FEC654;
+    padding-left: 0.8em;
+    
+}
+
+.star-rating{
+    font-family: Inter;
+    font-weight: 400;
+    font-style: Regular;
+    font-size: 12px;
+    line-height: 20px;
+    letter-spacing: 0%;
+    color: #111827;
+    
+}
+
+span.duration{
+    font-family: Inter;
+    font-weight: 400;
+    font-style: Regular;
+    font-size: 12px;
+    leading-trim: NONE;
+    line-height: 20px;
+    letter-spacing: 0%;
+    color: #111827;
+}
+
+span.genre{
+    font-family: Inter;
+    font-weight: 400;
+    font-style: Regular;
+    font-size: 12px;
+    leading-trim: NONE;
+    line-height: 20px;
+    letter-spacing: 0%;
+    color: #111827;
+}
+
+div.second-line{
+    gap: 1.1em;
+}
+
+span.small{
+    font-size: 0.6em;
+}
+
+button.watchlist-btn{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    border: none;
+    background-color: white;;
+}
+
+.watchlist-btn > span{
+    display: block;
+}
+
+.plot{
+    font-family: Inter;
+    font-weight: 400;
+    font-style: Regular;
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0%;
+    color: #6B7280;
+    
+   /* overflow: hidden;
+   text-overflow: ellipsis;
+   display: -webkit-box;
+   -webkit-line-clamp: 3;
+           line-clamp: 3;
+   -webkit-box-orient: vertical; */
+}
+
+p{
+    margin: 0px
+}
+
+hr{
+        margin-top: 25px;
+        margin-bottom: 25px;
+        margin-right: 10px;
+        margin-left: 10px;
+        border-bottom: 1px solid #E5E7EB;
+}
+
+h3 > a.no-link-style{
+    font-family: Inter;
+    font-weight: 700;
+    font-style: Bold;
+    font-size: 14px;
+    leading-trim: NONE;
+    line-height: 20px;
+    letter-spacing: 0%;
+    text-align: right;
+    text-decoration: none;
+    color: #FFFFFF;
+
+
+}
