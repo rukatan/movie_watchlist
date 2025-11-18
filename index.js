@@ -6,142 +6,50 @@
 
 //{Title: 'Blade Runner', Year: '1982', Rated: 'R', Released: '25 Jun 1982', Runtime: '117 min', Genre: 'Action, Drama, Sci-Fi', Director: 'Ridley Scott', Writer: 'Hampton Fancher, David Webb Peoples, Philip K. Dick', Actors: 'Harrison Ford, Rutger Hauer, Sean Young', Plot: 'A blade runner must pursue and terminate four replicants who stole a ship in space and have returned to Earth to find their creator.', Language: 'English, German, Cantonese, Japanese, Hungarian, Arabic, Korean', Country: 'United States, United Kingdom, Hong Kong', Awards: 'Nominated for 2 Oscars. 13 wins & 22 nominations total', Poster: 'https://m.media-amazon.com/images/M/MV5BOWQ4YTBmNTQtMDYxMC00NGFjLTkwOGQtNzdhNmY1Nzc1MzUxXkEyXkFqcGc@._V1_SX300.jpg', Ratings: [{Source: 'Internet Movie Database', Value: '8.1/10'}, {Source: 'Rotten Tomatoes', Value: '89%'}, {Source: 'Metacritic', Value: '84/100'}], Metascore: '84', imdbRating: '8.1', imdbVotes: '865,523', imdbID: 'tt0083658', Type: 'movie', DVD: 'N/A', BoxOffice: '$32,914,489', Production: 'N/A', Website: 'N/A', Response: 'True'}
 
-import "./clamp.js";
+// get the needed functions external
+import { fetchData, getMovies, setLocalStorage } from "./movieDataToHtml.js"
 
-// export { movieDataToHTML };
+const form = document.querySelector("form")
 
-const form = document.querySelector("form");
-const main = document.querySelector("main");
+const submitForm = async (e) => {
+    e.preventDefault()
+    const searchFormData = new FormData(form)
+    const movieName = searchFormData.get("movieName");
 
-let watchlist = [];
+    // call fetchData and pass the url as an argument
+    const searchResult = await fetchData(`${'https://www.omdbapi.com/?apikey=a6564ddc&s='}${movieName}`);
+    // return html for errors
+    if (searchResult.Error) {
 
-addEventListener("submit", (e) => {
-  e.preventDefault();
-  const searchFormData = new FormData(form);
-  const movieName = searchFormData.get("movieName");
-
-  main.innerHTML = "";
-});
-
-// return array of movie results. Each item has a imdbID
-// if no results found: return false (the boolean value)
-async function searchMovie(name) {
-  name = name.trim();
-  name = name.replace(" ", "+");
-
-  let result = await fetch(
-    `https://www.omdbapi.com/?apikey=a6564ddc&s=${name}`
-  );
-  let data = await result.json();
-  if (data.Response === "True") {
-    return data.Search;
-  } else {
-    return false;
-  }
-}
-
-export default async function movieDataToHTML(id) {
-  let response = await fetch(
-    `https://www.omdbapi.com/?apikey=a6564ddc&i=${id}`
-  );
-  let movie = await response.json();
-
-  let result = `
-        <div class="movie-card">
-        
-            <img src="${movie.Poster}" class="poster">
-            <div class="movie-data">
-                <div class="first-line">
-                    <h2>${movie.Title}<h2>
-                    <i class="fa-solid fa-star yellow-star"></i>
-                    <span class="star-rating">${movie.Ratings[0].Value}</span>
-                </div>
-                
-                <div class="second-line">
-                    <span class="duration">${movie.Runtime}</span>
-                    <span class="genre">${movie.Genre}</span>
-                    <button class="watchlist-btn" data-imdbid="${movie.imdbID}">
-                        <span class="fa-stack small" style="vertical-align: top;" data-imdbid="${movie.imdbID}">
-                            <i class="small-icon-background fa-solid fa-circle fa-stack-2x" data-imdbid="${movie.imdbID}"></i>
-                            <i class="small-icon fa-solid fa-plus fa-stack-1x fa-inverse" data-imdbid="${movie.imdbID}"></i>
-                        </span>
-                        <span data-imdbid="${movie.imdbID}">
-                            Watchlist
-                        </span>
-                    </button>
-                </div>
-                
-                <span class="plot">${movie.Plot}</span><span></span>
-                
-            </div>
-        </div>
-        <hr>
-        `;
-  // $clamp(document.querySelector(".plot"), {
-  //     clamp: 3,
-  //     truncationHTML: `<button>Read more</button>`})
-  return result;
-}
-
-async function movieDatasToHTML(array) {
-  let result = "";
-  for (let movie of array) {
-    result += await movieDataToHTML(movie.imdbID);
-  }
-  //   console.log(result);
-  main.innerHTML = result;
-
-  for (let card of document.querySelectorAll(".plot")) {
-    $clamp(card, {
-      clamp: 3,
-      //   truncationHTML: "<span></span><button>Read more</button>",
-      //   useNativeClamp: false,
-    });
-  }
-}
-
-// movieDatasToHTML(await searchMovie("blade"));
-
-document.addEventListener("click", (e) => {
-  // console.log(localStorage.getItem("watchlist"));
-  if (e.target.dataset.imdbid) {
-    if (localStorage.getItem("watchlist")) {
-      watchlist = JSON.parse(localStorage.getItem("watchlist"));
+      return document.querySelector("main").innerHTML = `
+        <div class="starting-search">
+            <h2>Unable to find what you’re looking for. Please try another search.</h2>
+        </div>`
     }
-    if (!watchlist.includes(e.target.dataset.imdbid)) {
-      watchlist.push(e.target.dataset.imdbid);
-      localStorage.setItem("watchlist", JSON.stringify(watchlist));
+    // if no error render 
+    getMovies(searchResult.Search)
+    addMovies(searchResult.Search)
+}
+
+// function to add movies to watchlist
+const addMovies = async (array) => {
+
+  // check if there is allready some data and store it 
+  const watchList = JSON.parse(localStorage.getItem('watchList')) ?? []
+  
+  document.addEventListener("click", (e) => {
+    const target = e.target.dataset.imdbid
+    // use filter method to search for the movie directly within the passed data()
+    const movie = array.filter((movie) => movie.imdbID === target)[0]
+    if (!target || !movie) return
+    // check with find to not save movies twice
+    if (!watchList.find(storedMovie => storedMovie.imdbID === movie.imdbID)){
+      watchList.push(movie)
+      // pass watchList to store it in local storage
+      setLocalStorage(watchList)
     }
-    localStorage.setItem("watchlist", JSON.stringify(watchlist));
-    console.log(localStorage.getItem("watchlist"));
-  }
-  //   console.log(localStorage.getItem("watchlist"));
-});
+  })
+}
 
-// console.log(localStorage.getItem("watchlist"));
-
-// searchMovie("blade runner")
-
-// fetch(`https://www.omdbapi.com/?apikey=a6564ddc&i=tt0083658`)
-//     .then(res => res.json())
-//     .then(data => console.log(data))
-
-form.addEventListener("submit", async (e) => {
-  e.preventDefault();
-
-  const searchFormData = new FormData(form);
-
-  const movieName = searchFormData.get("movieName");
-
-  let searchResult = await searchMovie(movieName);
-
-  if (!searchResult) {
-    main.innerHTML = `
-            <div class="starting-search">
-                <h2>Unable to find what you’re looking for. Please try another search.</h2>
-            </div>
-        `;
-  } else {
-    movieDatasToHTML(searchResult);
-  }
-});
+// add the listener to your form and pass the function
+form.addEventListener('submit', submitForm)
